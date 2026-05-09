@@ -13,8 +13,8 @@ export const workspace = {
 }
 
 export const ConfigurationTarget = {
-  Global: 1,
-  Workspace: 2,
+  Global:          1,
+  Workspace:       2,
   WorkspaceFolder: 3,
 } as const
 
