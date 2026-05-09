@@ -1,6 +1,6 @@
 import { applyTheme, clearTheme } from '../ThemeApplicator'
 import type { ColorPalette } from '../types'
-
+import { mockUpdate } from '../__mocks__/vscode'
 
 const PALETTE: ColorPalette = {
   primary:       '#7c6fcf',
@@ -35,18 +35,6 @@ const PALETTE: ColorPalette = {
   attribute:     '#80a0c0',
 }
 
-const mockUpdate = jest.fn().mockResolvedValue(undefined)
-
-jest.mock('vscode', () => ({
-  workspace: {
-    getConfiguration: jest.fn(() => ({ update: mockUpdate })),
-  },
-  window: {
-    showErrorMessage: jest.fn(),
-  },
-  ConfigurationTarget: { Global: 1 },
-}))
-
 beforeEach(() => mockUpdate.mockClear())
 
 describe('applyTheme', () => {
@@ -72,7 +60,7 @@ describe('applyTheme', () => {
     await applyTheme(PALETTE)
 
     const tokenCall = mockUpdate.mock.calls.find(c => c[0] === 'editor.tokenColorCustomizations')
-    const rules = tokenCall[1].textMateRules as Array<{ scope: string | string[]; settings: { foreground: string }}>
+    const rules = tokenCall[1].textMateRules as Array<{ scope: string | string[]; settings: { foreground: string } }>
     const commentRule = rules.find(r =>
       Array.isArray(r.scope) ? r.scope.includes('comment') : r.scope === 'comment'
     )

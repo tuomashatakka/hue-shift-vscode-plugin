@@ -9,7 +9,10 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "types": ["jest", "node", "vscode"]
+    "types": ["jest", "node"],
+    "paths": {
+      "vscode": ["./src/__mocks__/vscode.ts"]
+    }
   },
   "include": ["src"],
   "exclude": ["node_modules", ".vscode-test", "out"]
