@@ -1,6 +1,6 @@
 {
-  "name": "hue-shift-syntax",
-  "displayName": "Hue Shift Syntax",
+  "name": "hue-shift-vscode-plugin",
+  "displayName": "Hue Shift Vscode Plugin",
   "description": "A plugin framework for calculating syntax theme colors based on HSL color theory. Generates complete color themes from configurable settings.",
   "version": "2.0.0",
   "publisher": "tuomashatakka",
@@ -17,7 +17,7 @@
     "configurable",
     "colorful"
   ],
-  "repository": "https://github.com/tuomashatakka/hue-shift-syntax",
+  "repository": "https://github.com/tuomashatakka/hue-shift-vscode-plugin",
   "license": "MIT",
   "main": "./out/extension.js",
   "activationEvents": [
