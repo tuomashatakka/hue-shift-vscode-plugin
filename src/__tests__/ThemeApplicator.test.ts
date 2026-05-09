@@ -1,6 +1,24 @@
+// Mock vscode before any imports
+const mockUpdate = jest.fn().mockResolvedValue(undefined)
+jest.mock('vscode', () => ({
+  workspace: {
+    getConfiguration: jest.fn(() => ({
+      update: mockUpdate,
+    })),
+    onDidChangeConfiguration: jest.fn(() => ({ dispose: jest.fn() })),
+  },
+  window: {
+    showErrorMessage: jest.fn(),
+  },
+  ConfigurationTarget: {
+    Global: 1,
+    Workspace: 2,
+    WorkspaceFolder: 3,
+  },
+}))
+
 import { applyTheme, clearTheme } from '../ThemeApplicator'
 import type { ColorPalette } from '../types'
-import { mockUpdate } from '../__mocks__/vscode'
 
 const PALETTE: ColorPalette = {
   primary:       '#7c6fcf',
